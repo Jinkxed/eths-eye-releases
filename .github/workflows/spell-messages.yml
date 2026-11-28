@@ -1,0 +1,46 @@
+# Publishes the shipped spell messages (data/spell-overrides.json in the private source repo) here,
+# as spell-overrides.json. Installed copies download it every couple of hours, so new learnings
+# reach everyone without a new installer. It runs here, not in the private repo, because Actions is
+# free on a public repo. The trade worker starts it on pushes to the source repo's main that change
+# that file (worker/src/github.ts, through the source repo's push webhook); or run it by hand.
+#
+# Secret: SOURCE_SSH_KEY (the read-only deploy key "Build and release" uses too).
+name: Spell messages
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Source commit or branch to publish from
+        default: main
+
+concurrency:
+  group: spell-messages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Jinkxed/eths-eye
+          ref: ${{ inputs.ref || 'main' }}
+          ssh-key: ${{ secrets.SOURCE_SSH_KEY }}
+          persist-credentials: false
+          path: source
+
+      - name: Publish spell-overrides.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Dated now: installed copies take it if it's newer than what they have.
+          node -e "const fs=require('fs');const d=JSON.parse(fs.readFileSync('source/data/spell-overrides.json','utf8'));d.syncedAt=new Date().toISOString();fs.writeFileSync('spell-overrides.json',JSON.stringify(d,null,2));console.log(Object.keys(d.spells).length+' spells, syncedAt '+d.syncedAt)"
+          src=$(git -C source rev-parse --short HEAD)
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/spell-overrides.json" --jq .sha 2>/dev/null || true)
+          args=(-X PUT "repos/$GITHUB_REPOSITORY/contents/spell-overrides.json" -f message="Spell messages from $src" -f content="$(base64 -w0 spell-overrides.json)")
+          if [ -n "$sha" ]; then args+=(-f sha="$sha"); fi
+          gh api "${args[@]}" --jq '.commit.html_url'

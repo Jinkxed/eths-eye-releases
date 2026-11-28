@@ -1,8 +1,9 @@
 # Builds Eth's Eye from its private source repo (Jinkxed/eths-eye) and publishes the release here.
 # It runs here because Actions is free on a public repo, Mac runners included; in the private repo
-# the Mac build used up the account's minutes. The private repo's Release workflow starts this one
-# on every push to main. A public scheduled check also picks up changes while the private repo
-# has no Actions minutes (or run by hand: Actions -> Build and release -> Run workflow).
+# the Mac build used up the account's minutes. The trade worker starts this one on every push to
+# the source repo's main (its push webhook calls the worker: worker/src/github.ts there). The
+# scheduled check catches anything missed; GitHub runs it only every few hours (or run by hand:
+# Actions -> Build and release -> Run workflow).
 #
 # Secrets (Settings -> Secrets and variables -> Actions):
 #   SOURCE_SSH_KEY               private half of a read-only deploy key on Jinkxed/eths-eye
