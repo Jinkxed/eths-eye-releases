@@ -374,12 +374,24 @@
     "Resolution": {
       "durationSec": 3600
     },
+    "Restrain the Dead II": {
+      "msgCastOnOther": "[Target] is restrained.",
+      "msgWearsOff": "Your Restrain the Dead II wears off of [Target]."
+    },
     "Rite of Haste": {
       "durationSec": 3600
     },
     "Root": {
       "msgCastOnOther": "[Target] is rooted to the ground.",
       "msgWearsOff": "Your Root wears off of [Target]."
+    },
+    "Rot Bones": {
+      "msgCastOnOther": "[Target]'s bones begin to rot.",
+      "msgWearsOff": "Your Rot Bones wears off of [Target]."
+    },
+    "Rot Bones II": {
+      "msgCastOnOther": "[Target]'s bones begin to rot.",
+      "msgWearsOff": "Your Rot Bones II wears off of [Target]."
     },
     "Runeskin III": {
       "durationSec": 3600
@@ -413,6 +425,8 @@
       "msgWearsOff": "Your Sickness wears off of [Target]."
     },
     "Speed of the Pack": {
+      "msgCastOnYou": "You feel the speed of the pack within you.",
+      "msgCastOnOther": "[Target] is imbued with the speed of the pack.",
       "durationSec": 3600
     },
     "Speed of the Wild": {
@@ -500,5 +514,5 @@
     "your ghostly blight hits a deepcut overseer for 12",
     "your ghostly blight hits a delvestone miner for 12"
   ],
-  "syncedAt": "2026-11-13T03:26:03.036Z"
+  "syncedAt": "2026-12-16T01:56:09.724Z"
 }
